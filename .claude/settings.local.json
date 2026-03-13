@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"C:\\\\Users\\\\moham\\\\Downloads\\\\freelancer-hub\" && npx tsc --noEmit 2>&1)",
+      "Bash(mkdir -p \"C:\\\\Users\\\\moham\\\\Downloads\\\\freelancer-hub\\\\src\\\\types\" && mkdir -p \"C:\\\\Users\\\\moham\\\\Downloads\\\\freelancer-hub\\\\src\\\\app\\\\api\\\\clients\\\\[id]\" && mkdir -p \"C:\\\\Users\\\\moham\\\\Downloads\\\\freelancer-hub\\\\src\\\\app\\\\\\(dashboard\\)\\\\clients\\\\_components\" && mkdir -p \"C:\\\\Users\\\\moham\\\\Downloads\\\\freelancer-hub\\\\src\\\\app\\\\\\(dashboard\\)\\\\clients\\\\new\" && mkdir -p \"C:\\\\Users\\\\moham\\\\Downloads\\\\freelancer-hub\\\\src\\\\app\\\\\\(dashboard\\)\\\\clients\\\\[id]\")",
+      "Bash(cd \"C:\\\\Users\\\\moham\\\\Downloads\\\\FREELANCER-HUB\" && grep -n \"CheckSquare\\\\|TaskList\\\\|task-list\\\\|<TaskList\" src/app/\\\\\\(dashboard\\\\\\)/projects/\\\\[id\\\\]/page.tsx)",
+      "Bash(cd \"C:\\\\Users\\\\moham\\\\Downloads\\\\FREELANCER-HUB\" && grep -n \"fmtDuration\" src/app/\\\\\\(dashboard\\\\\\)/projects/\\\\[id\\\\]/page.tsx | head -5)",
+      "Bash(ls \"C:/Users/moham/Downloads/FREELANCER-HUB/src/app/\\(dashboard\\)/\")",
+      "Bash(mkdir -p \"C:/Users/moham/Downloads/FREELANCER-HUB/src/app/api/invoices/[id]\" && mkdir -p \"C:/Users/moham/Downloads/FREELANCER-HUB/src/app/\\(dashboard\\)/invoices/_components\" && mkdir -p \"C:/Users/moham/Downloads/FREELANCER-HUB/src/app/\\(dashboard\\)/invoices/new/_components\" && mkdir -p \"C:/Users/moham/Downloads/FREELANCER-HUB/src/app/\\(dashboard\\)/invoices/[id]/_components\")",
+      "Bash(cd \"C:/Users/moham/Downloads/FREELANCER-HUB\" && npx tsc --noEmit --skipLibCheck 2>&1 | head -60)",
+      "Bash(cd \"C:\\\\Users\\\\moham\\\\Downloads\\\\FREELANCER-HUB\" && npx prisma db push 2>&1)",
+      "Bash(cd \"C:\\\\Users\\\\moham\\\\Downloads\\\\FREELANCER-HUB\" && npx tsc --noEmit 2>&1 | head -60)",
+      "Bash(cd \"C:\\\\Users\\\\moham\\\\Downloads\\\\FREELANCER-HUB\" && npx prisma generate 2>&1)",
+      "Bash(cd \"C:\\\\Users\\\\moham\\\\Downloads\\\\FREELANCER-HUB\" && npx tsc --noEmit 2>&1 | head -40)",
+      "Bash(cd \"C:\\\\Users\\\\moham\\\\Downloads\\\\FREELANCER-HUB\" && grep -n \"billed\\\\|generate\\\\|timeEntryIds\\\\|prefill\" src/app/api/invoices/route.ts src/app/\\\\\\(dashboard\\\\\\)/invoices/new/page.tsx src/app/\\\\\\(dashboard\\\\\\)/projects/\\\\[id\\\\]/page.tsx 2>&1 | head -60)",
+      "Bash(cd \"C:\\\\Users\\\\moham\\\\Downloads\\\\FREELANCER-HUB\" && npm install jspdf jspdf-autotable 2>&1 | tail -5)"
+    ]
+  }
+}
