@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { Eye, Trash2, FileText } from "lucide-react"
+import { Eye, Trash2, FileText, Download } from "lucide-react"
 import type { InvoiceRow } from "../page"
 import {
   Table,
@@ -47,6 +47,15 @@ function fmtDate(iso: string | null) {
     month: "short",
     year: "numeric",
   })
+}
+
+async function downloadPdf(invoiceId: string) {
+  try {
+    const { downloadInvoicePdf } = await import("@/lib/invoice-pdf")
+    await downloadInvoicePdf(invoiceId)
+  } catch {
+    // silently ignore
+  }
 }
 
 export function InvoicesTable({ invoices }: { invoices: InvoiceRow[] }) {
@@ -223,6 +232,14 @@ export function InvoicesTable({ invoices }: { invoices: InvoiceRow[] }) {
                           aria-label="View invoice"
                         >
                           <Eye className="size-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label="Download PDF"
+                          onClick={() => downloadPdf(inv.id)}
+                        >
+                          <Download className="size-4" />
                         </Button>
                         <Button
                           variant="ghost"

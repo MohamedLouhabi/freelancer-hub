@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import { Download } from "lucide-react"
 import {
   Dialog,
   DialogContent,
@@ -24,6 +25,7 @@ interface InvoiceActionsProps {
 export function InvoiceActions({ invoice }: InvoiceActionsProps) {
   const router = useRouter()
   const [loading, setLoading] = useState<string | null>(null)
+  const [downloading, setDownloading] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [deleting, setDeleting] = useState(false)
 
@@ -41,6 +43,16 @@ export function InvoiceActions({ invoice }: InvoiceActionsProps) {
     }
   }
 
+  async function handleDownload() {
+    setDownloading(true)
+    try {
+      const { downloadInvoicePdf } = await import("@/lib/invoice-pdf")
+      await downloadInvoicePdf(invoice.id)
+    } finally {
+      setDownloading(false)
+    }
+  }
+
   async function handleDelete() {
     setDeleting(true)
     try {
@@ -54,6 +66,15 @@ export function InvoiceActions({ invoice }: InvoiceActionsProps) {
   return (
     <>
       <div className="flex items-center gap-2">
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={downloading}
+          onClick={handleDownload}
+        >
+          <Download className="size-3.5" />
+          {downloading ? "Downloading…" : "Download PDF"}
+        </Button>
         {invoice.status === "DRAFT" && (
           <Button
             size="sm"
