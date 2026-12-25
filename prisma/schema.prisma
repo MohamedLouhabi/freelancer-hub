@@ -1,8 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -10,4 +8,164 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+enum ProjectStatus {
+  DRAFT
+  IN_PROGRESS
+  REVIEW
+  COMPLETED
+  CANCELLED
+}
+
+enum BillingType {
+  HOURLY
+  FIXED
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PAID
+  OVERDUE
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  company   String?
+  logo      String?
+  address   String?
+  phone     String?
+  currency      String   @default("MAD")
+  taxRate       Decimal  @default(0) @db.Decimal(5, 2)
+  invoicePrefix String   @default("INV")
+  paymentTerms  String?
+  bankDetails   String?
+  invoiceFooter String?
+  createdAt     DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  clients  Client[]
+  projects Project[]
+  invoices Invoice[]
+}
+
+model Client {
+  id      String  @id @default(cuid())
+  name    String
+  email   String?
+  phone   String?
+  company String?
+  address String?
+  notes   String?
+  userId  String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id])
+  projects Project[]
+  invoices Invoice[]
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  name        String
+  description String?
+  status      ProjectStatus @default(DRAFT)
+  billingType BillingType   @default(FIXED)
+  hourlyRate  Decimal?      @db.Decimal(10, 2)
+  fixedPrice  Decimal?      @db.Decimal(10, 2)
+  budget      Decimal?      @db.Decimal(10, 2)
+  deadline    DateTime?
+  clientId    String?
+  userId      String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  client      Client?     @relation(fields: [clientId], references: [id])
+  user        User        @relation(fields: [userId], references: [id])
+  tasks       Task[]
+  timeEntries TimeEntry[]
+  invoices    Invoice[]
+}
+
+model Task {
+  id        String  @id @default(cuid())
+  title     String
+  completed Boolean @default(false)
+  order     Int     @default(0)
+  projectId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model TimeEntry {
+  id          String    @id @default(cuid())
+  description String?
+  startTime   DateTime
+  endTime     DateTime?
+  duration    Int?
+  billed      Boolean   @default(false)
+  projectId   String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Invoice {
+  id        String        @id @default(cuid())
+  number    String
+  status    InvoiceStatus @default(DRAFT)
+  issueDate DateTime      @default(now())
+  dueDate   DateTime?
+  subtotal  Decimal       @db.Decimal(10, 2)
+  taxRate   Decimal       @default(0) @db.Decimal(5, 2)
+  taxAmount Decimal       @db.Decimal(10, 2)
+  total     Decimal       @db.Decimal(10, 2)
+  notes     String?
+  clientId  String?
+  projectId String?
+  userId    String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  client  Client?       @relation(fields: [clientId], references: [id])
+  project Project?      @relation(fields: [projectId], references: [id])
+  user    User          @relation(fields: [userId], references: [id])
+  items   InvoiceItem[]
+
+  // Invoice numbers are unique per user, not globally
+  @@unique([userId, number])
+}
+
+// Fixed-window rate limiting shared across app instances
+model RateLimit {
+  key         String   @id
+  count       Int      @default(1)
+  windowStart DateTime @default(now())
+}
+
+model InvoiceItem {
+  id          String  @id @default(cuid())
+  description String
+  quantity    Decimal @db.Decimal(10, 2)
+  rate        Decimal @db.Decimal(10, 2)
+  amount      Decimal @db.Decimal(10, 2)
+  invoiceId   String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
 }
